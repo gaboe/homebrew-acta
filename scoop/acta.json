@@ -2,20 +2,20 @@
   "##": [
     "The release workflow builds the CLI and unsigned desktop app together on Windows.",
     "Whisper v1.9.5 build b5454 uses the commit in packaging/whisper-pin.json.",
-    "packaging/publish.sh updates both hashes from the Acta archive and the Whisper pin."
+    "cargo xtask publish updates both hashes from the Acta archive and the Whisper pin."
   ],
-  "version": "0.1.39",
+  "version": "0.1.40",
   "description": "Local meeting recording and transcription with a desktop app and CLI",
   "homepage": "https://acta-diurna.gaboe.xyz",
   "license": "Proprietary,MIT",
   "architecture": {
     "64bit": {
       "url": [
-        "https://github.com/gaboe/homebrew-acta/releases/download/v0.1.39/acta-0.1.39-x64.zip",
+        "https://github.com/gaboe/homebrew-acta/releases/download/v0.1.40/acta-0.1.40-x64.zip",
         "https://github.com/ggml-org/whisper.cpp/releases/download/b5454/whisper-bin-x64.zip"
       ],
       "hash": [
-        "199655d2ded1bec7a162cec39fbff4006b025dbe0fdfc2908a276da1e973e111",
+        "72c14ab1474c93865064dcd5a0881edb4fc2a191143ffc93783f98d085717f93",
         "6ba69e3482d7826214f90a6a9c84ca07782aec1e1d0c6a7c30c994fd5d816ccb"
       ],
       "extract_dir": [

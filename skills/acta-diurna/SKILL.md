@@ -17,14 +17,14 @@ For desktop installation or dictation, start with **Desktop app and dictation**.
 
 Inspect the OS, CPU architecture, existing Acta installation, and app version first. Mac desktop packaging targets Apple Silicon and macOS 13 or later. Windows x64 has a published CLI, daemon, and extension path below. The Windows x64 Scoop package also installs an unsigned desktop app with a Start menu entry. Do not describe Windows desktop or dictation as verified. Intel Macs, Windows ARM, and Linux have no supported installation path here.
 
-The [public v0.1.39 release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.39) includes [acta-desktop-0.1.39-arm64-unsigned.zip](https://github.com/gaboe/homebrew-acta/releases/download/v0.1.39/acta-desktop-0.1.39-arm64-unsigned.zip) and its checksum sidecar. Asset availability was checked on 2026-11-09. This archive has an ad-hoc signature. It has no Developer ID signature and is not notarized. Availability is not proof of first-run or dictation success. Check the current release assets before offering a newer build. If an asset is absent, report it as unavailable.
+The [public v0.1.40 release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.40) includes [acta-desktop-0.1.40-arm64-unsigned.zip](https://github.com/gaboe/homebrew-acta/releases/download/v0.1.40/acta-desktop-0.1.40-arm64-unsigned.zip) and its checksum sidecar. Asset availability was checked on 2026-12-29. This archive has an ad-hoc signature. It has no Developer ID signature and is not notarized. Availability is not proof of first-run or dictation success. Check the current release assets before offering a newer build. If an asset is absent, report it as unavailable.
 
 1. Download the ZIP and its matching checksum sidecar from that release. Calculate its SHA-256 with `shasum -a 256 <zip>` and compare it with the sidecar and the release asset digest. In a source checkout, also compare with `packaging/desktop-release.json`. Stop if they differ.
 2. Extract the ZIP. Move `Acta.app` to Applications or the user-owned `~/Applications` folder. Keep an existing app until the replacement is verified.
 3. Open Acta. If macOS blocks this unsigned build, explain its signing state and let the user decide whether to allow it in System Settings > Privacy & Security. Keep Gatekeeper enabled. Report a blocked launch as incomplete setup.
 4. Use the bundled CLI at `<installed Acta.app>/Contents/MacOS/acta` for the checks below when `acta` is not on PATH. Check its version before using a separate Homebrew CLI. Installing the app does not add a shell command to PATH.
 
-For an authorized source build on an Apple Silicon Mac, the repository also has `bash desktop/install.sh`. It builds and installs `~/Applications/Acta.app`, replacing that app and stopping its running process. It uses a local signing certificate when available, otherwise ad-hoc signing. It is not a public binary installer or proof of notarization. Prefer the published archive for normal installation.
+For an authorized source build on an Apple Silicon Mac, the repository also has `cargo xtask install`. It builds and installs `~/Applications/Acta.app`, replacing that app and stopping its running process. It uses a local signing certificate when available, otherwise ad-hoc signing. It is not a public binary installer or proof of notarization. Prefer the published archive for normal installation.
 
 The app bundles the CLI and Whisper binaries. Its meeting views use the local daemon. Follow the shared licence and background-service steps below when needed, using the matching CLI. Homebrew alone installs the CLI, not the desktop app. The Chrome extension is needed for Google Meet capture. Dictation and in-person microphone recording do not need that extension.
 
@@ -37,7 +37,7 @@ These steps describe current source capabilities. Confirm that each control exis
 3. For Meet, open the Chrome extension section and follow **Install the Chrome extension on either platform** below. Keep extension connection checks separate from app launch checks.
 4. Open the licence section. Add the user's `.licence` file, or use the CLI licence procedure below. Verify owner and expiry. If purchase details are missing, follow **Purchase when a licence is missing**. Recording can precede a licence; meeting transcription requires a valid licence.
 5. Open dictation settings. Set the shortcut and enable push to talk if wanted. The source default is Right Option + Space. With push to talk enabled, hold the shortcut to dictate and release it to insert text. Another key cancels dictation. Check for shortcut conflicts before saving.
-6. Choose local Whisper to keep dictation inference on the computer. Check model readiness and report missing runtime or model steps. For ElevenLabs Scribe v2 realtime, explain that dictation audio leaves the computer for ElevenLabs. Let the user enter their own API key directly in Settings and select it. Keep keys out of chat, logs, and reports. Check the installed build's key-storage text. Older builds use macOS Keychain; current source migrates those keys to a file readable only by that macOS user. Do not claim Keychain storage for every build.
+6. Choose local Whisper to keep dictation inference on the computer. Check model readiness and report missing runtime or model steps. For ElevenLabs Scribe v3 realtime, explain that dictation audio leaves the computer for ElevenLabs. Let the user enter their own API key directly in Settings and select it. Keep keys out of chat, logs, and reports. Check the installed build's key-storage text. Older builds use macOS Keychain; current source migrates those keys to a file readable only by that macOS user. Do not claim Keychain storage for every build.
 7. Set the action after dictation and clipboard retention. Review Dictations history and the keep-dictation-audio choice with the user. Dictionary word pairs correct dictated text. Disabling audio retention does not delete existing audio. Keep existing history and audio unless the user asks to delete them.
 
 ### Verify without recording the user
@@ -54,16 +54,16 @@ macOS on Apple Silicon is verified. Windows x64 0.1.21 was verified on Windows 1
 
 ### Installation gate
 
-Inspect the operating system, CPU architecture, and whether `acta` is already installed. Report those findings. On macOS Apple Silicon, follow the macOS procedure. On Windows x64, say that 0.1.21 was verified there and 0.1.39 only in a Windows 11 VM, and follow the Windows procedure. For an unsupported platform, report the missing build and stop. Use the published packages and instructions below.
+Inspect the operating system, CPU architecture, and whether `acta` is already installed. Report those findings. On macOS Apple Silicon, follow the macOS procedure. On Windows x64, say that 0.1.21 was verified there and 0.1.40 only in a Windows 11 VM, and follow the Windows procedure. For an unsupported platform, report the missing build and stop. Use the published packages and instructions below.
 
 | Distribution detail | Current value |
 | --- | --- |
-| Public Homebrew tap / release | [`gaboe/acta`](https://github.com/gaboe/homebrew-acta), public release [`v0.1.39`](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.39). arm64 artifact `acta-0.1.39-arm64.tar.gz`, SHA-256 `1522f20c956918167b280d2cf5a021ed51cf2f02d792f46dd02002264c044a38`; Windows x64 artifact `acta-0.1.39-x64.zip`, SHA-256 `199655d2ded1bec7a162cec39fbff4006b025dbe0fdfc2908a276da1e973e111`. Built locally on 2026-11-17 and published from that build. |
+| Public Homebrew tap / release | [`gaboe/acta`](https://github.com/gaboe/homebrew-acta), public release [`v0.1.40`](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.40). arm64 artifact `acta-0.1.40-arm64.tar.gz`, SHA-256 `43f87846b75af5657a35145046549c2951705e1d780400851e0ae899417efa06`; Windows x64 artifact `acta-0.1.40-x64.zip`, SHA-256 `72c14ab1474c93865064dcd5a0881edb4fc2a191143ffc93783f98d085717f93`. Built locally on 2026-12-29 and published from that build. |
 | macOS Apple Silicon installer | Homebrew tap `gaboe/acta`, formula `acta`; use the verified procedure below. For the desktop ZIP, use **Desktop app and dictation**. |
 | macOS installation procedure | Verified today: `brew trust gaboe/acta`, `brew tap gaboe/acta`, `brew install acta`, `acta setup`; `brew trust` must come first. |
-| Windows x64 installer | Published. 0.1.21 was verified on Windows 11 and 0.1.22 retested there; 0.1.39 was installed and tested in a Windows 11 VM, not yet on a Windows PC. `acta-0.1.39-x64.zip` is on the same release as the macOS tarball, built locally and confirmed to be a PE32+ console executable. The Scoop manifest is at `https://raw.githubusercontent.com/gaboe/homebrew-acta/main/scoop/acta.json`. Only x64; there is no Windows-on-ARM build. |
+| Windows x64 installer | Published. 0.1.21 was verified on Windows 11 and 0.1.22 retested there; 0.1.40 was installed and tested in a Windows 11 VM, not yet on a Windows PC. `acta-0.1.40-x64.zip` is on the same release as the macOS tarball, built locally and confirmed to be a PE32+ console executable. The Scoop manifest is at `https://raw.githubusercontent.com/gaboe/homebrew-acta/main/scoop/acta.json`. Only x64; there is no Windows-on-ARM build. |
 | Windows installation procedure | Follow the Windows x64 procedure below. Scoop installs ffmpeg; install whisper-cli separately. `acta serve --install` adds a per-user logon entry without admin rights. |
-| Chrome extension distribution | [Chrome Web Store listing](https://chromewebstore.google.com/detail/iidpmegkbdilgbmglnnfealgicfjnglc), unlisted and reachable by this link. Extension 0.1.23 records the user's own microphone in `recording.wav` and keeps the archive's last chunk; with 0.1.22 and earlier the archive holds only the other participants. It was submitted to the Store on 2026-10-13 and is in review, so the listing may still serve an older version. The 0.1.39 release carries the same extension code as an unpacked ZIP, to load now. Store and unpacked installations share the same extension id, so use only one at a time. |
+| Chrome extension distribution | [Chrome Web Store listing](https://chromewebstore.google.com/detail/iidpmegkbdilgbmglnnfealgicfjnglc), unlisted and reachable by this link. The listing can serve an older version while the Store reviews an update. The 0.1.40 release carries the current extension as an unpacked ZIP, to load now. Store and unpacked installations share the same extension id, so use only one at a time. |
 
 ### macOS Apple Silicon procedure
 
@@ -90,7 +90,7 @@ Verify each command's result before continuing.
    ffmpeg -version
    ```
 
-   Without Scoop, install by hand. Scoop is not on Windows by default, and its installer pipes a downloaded script into PowerShell, which many agents refuse to run. Download `acta-0.1.39-x64.zip` from the [public release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.39) and check its SHA-256 against the distribution table. Extract it to `%LOCALAPPDATA%\Programs\acta` and add that folder to the user's PATH. Install ffmpeg with `winget install Gyan.FFmpeg` if `ffmpeg -version` fails. Open a new PowerShell window and run the two version checks above.
+   Without Scoop, install by hand. Scoop is not on Windows by default, and its installer pipes a downloaded script into PowerShell, which many agents refuse to run. Download `acta-0.1.40-x64.zip` from the [public release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.40) and check its SHA-256 against the distribution table. Extract it to `%LOCALAPPDATA%\Programs\acta` and add that folder to the user's PATH. Install ffmpeg with `winget install Gyan.FFmpeg` if `ffmpeg -version` fails. Open a new PowerShell window and run the two version checks above.
 
 2. Whisper. A Scoop install already has the pinned CPU build of whisper.cpp, so there is nothing to download. Without Scoop, download `whisper-bin-x64.zip` from the [official whisper.cpp binary release b5454](https://github.com/ggml-org/whisper.cpp/releases/tag/b5454), extract the whole archive to a permanent folder, preserving the bundled DLLs, add the folder containing `whisper-cli.exe` to the user's PATH, open a new PowerShell window, and verify it:
 
@@ -123,7 +123,7 @@ Runs that 0.1.20 created empty on every reconnect stay in `acta ls`; remove them
 
 Install from the [Chrome Web Store listing](https://chromewebstore.google.com/detail/iidpmegkbdilgbmglnnfealgicfjnglc). Chrome updates Store installations automatically.
 
-If the Store cannot be used, download `acta-extension-0.1.39-unpacked.zip` from the [public release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.39). Extract it to a permanent folder. Open `chrome://extensions`, enable Developer mode, choose Load unpacked, and select the extracted folder containing `manifest.json`. Keep that folder because Chrome reads it at startup. Chrome may warn about developer mode or disable an unpacked extension after restart.
+If the Store cannot be used, download `acta-extension-0.1.40-unpacked.zip` from the [public release](https://github.com/gaboe/homebrew-acta/releases/tag/v0.1.40). Extract it to a permanent folder. Open `chrome://extensions`, enable Developer mode, choose Load unpacked, and select the extracted folder containing `manifest.json`. Keep that folder because Chrome reads it at startup. Chrome may warn about developer mode or disable an unpacked extension after restart.
 
 After installing or updating the extension, open a new Meet call. For an existing call, reload Meet and rejoin when the user can tolerate the interruption. Capture hooks must load before Meet creates its audio decoder.
 
@@ -157,7 +157,7 @@ Verify that `acta license` names the expected owner and expiry. Licence verifica
 acta serve --install
 ```
 
-On Windows this adds a per-user logon entry and starts the daemon; it needs no admin rights. The 0.1.39 startup path ran in a Windows 11 VM, not yet on a Windows PC. Run `acta doctor` and `acta report` after startup and inspect their results.
+On Windows this adds a per-user logon entry and starts the daemon; it needs no admin rights. The 0.1.40 startup path ran in a Windows 11 VM, not yet on a Windows PC. Run `acta doctor` and `acta report` after startup and inspect their results.
 
 To update a Scoop installation of 0.1.33 or later, run `acta update`. Acta stops, Scoop installs the new version, and Acta starts again. Run no other acta command until `Get-Content "$env:TEMP\acta-update.log" -Tail 1` starts with `acta update: done`. Do not run `scoop update acta` while Acta runs, because Scoop refuses. To update 0.1.32 or earlier, stop Acta first:
 
