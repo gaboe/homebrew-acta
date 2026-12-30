@@ -4,18 +4,18 @@
     "Whisper v1.9.5 build b5454 uses the commit in packaging/whisper-pin.json.",
     "cargo xtask publish updates both hashes from the Acta archive and the Whisper pin."
   ],
-  "version": "0.1.40",
+  "version": "0.1.41",
   "description": "Local meeting recording and transcription with a desktop app and CLI",
   "homepage": "https://acta-diurna.gaboe.xyz",
   "license": "Proprietary,MIT",
   "architecture": {
     "64bit": {
       "url": [
-        "https://github.com/gaboe/homebrew-acta/releases/download/v0.1.40/acta-0.1.40-x64.zip",
+        "https://github.com/gaboe/homebrew-acta/releases/download/v0.1.41/acta-0.1.41-x64.zip",
         "https://github.com/ggml-org/whisper.cpp/releases/download/b5454/whisper-bin-x64.zip"
       ],
       "hash": [
-        "72c14ab1474c93865064dcd5a0881edb4fc2a191143ffc93783f98d085717f93",
+        "ecc38b9364e2c4d9a26d698c6d1262a980209136af64ccbc81e659cf975fdedd",
         "6ba69e3482d7826214f90a6a9c84ca07782aec1e1d0c6a7c30c994fd5d816ccb"
       ],
       "extract_dir": [
